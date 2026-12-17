@@ -11,20 +11,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Descompactar projeto
-        run: |
-          command -v unzip || (apt-get update -qq && apt-get install -y -qq unzip)
-          unzip -q Vagalume-switch.zip
-
       - name: Instalar bibliotecas do Switch
         run: dkp-pacman -Syu --noconfirm switch-dev switch-sdl2 switch-sdl2_ttf switch-pkg-config
 
       - name: Compilar
-        working-directory: vagalume-switch
         run: make
 
       - name: Guardar o Vagalume.nro
         uses: actions/upload-artifact@v4
         with:
           name: Vagalume-nro
-          path: vagalume-switch/Vagalume.nro
+          path: Vagalume.nro
